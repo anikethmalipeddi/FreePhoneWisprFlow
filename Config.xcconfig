@@ -1,0 +1,6 @@
+// Bundle IDs have to be unique to your Apple Account. install.sh writes yours
+// to Local.xcconfig, which git ignores.
+BUNDLE_ID_PREFIX = app.freephonewisprflow.dev
+#include? "Local.xcconfig"
+
+APP_GROUP_ID = group.$(BUNDLE_ID_PREFIX)

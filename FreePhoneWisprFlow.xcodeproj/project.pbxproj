@@ -1,0 +1,559 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01B7E54585F01E996C06823B /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667C9327CB18203304EA7670 /* Audio.swift */; };
+		129CA74D8F7069C5F4EB9EE1 /* Icon@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 94364F64B11DFD120F9F4904 /* Icon@3x.png */; };
+		148CA29220E9EBA7B1BA7F5F /* KeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28442CE9699AC2BC137B0C89 /* KeysView.swift */; };
+		1EDB47586D5CC375056EF343 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667C9327CB18203304EA7670 /* Audio.swift */; };
+		31FBE9B866839F3FA873FD53 /* WebMicCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E624AF3CCBA2E4F3BD1C2AE /* WebMicCapture.swift */; };
+		3B350E9D9F41354FC708A14C /* TextCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B841498CF9AAA0A9C319C519 /* TextCleanup.swift */; };
+		4235ABD3033B33DBD9725226 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = 3ECF10D4047C1C2DD9E0785F /* FluidAudio */; };
+		44FE1DC5E5F50A9E649B7DBE /* Transcriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 473964437474F8561A6B06C7 /* Transcriber.swift */; };
+		51B9A37355F4EBC2CA5B6C9B /* TextCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B841498CF9AAA0A9C319C519 /* TextCleanup.swift */; };
+		5916FC29F6DECA500B4CE1C1 /* FreePhoneWisprFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFB0E8DA748FEE40B32CD17 /* FreePhoneWisprFlowApp.swift */; };
+		594076CE30D805C7601ED145 /* Transcriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 473964437474F8561A6B06C7 /* Transcriber.swift */; };
+		74BC00E4CFF4902083611F2E /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ABBAD78EA491567655212E1 /* KeyboardViewController.swift */; };
+		7898152A24854F4F5A9D30C6 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = D321C8591803B68AA85547EE /* Shared.swift */; };
+		860D0D7C601A25A1AF96CF9B /* ListeningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80AED048211384E179754C76 /* ListeningView.swift */; };
+		8E8DADFD54AB67238D0BBF5A /* DictationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B771FECB9D4AB272429BAAA /* DictationEngine.swift */; };
+		943CD267C8CECC82416803DF /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E40649C26651F1E24D196A22 /* Icon@2x.png */; };
+		964A3EDEC04B08A5D8C7CF98 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = D321C8591803B68AA85547EE /* Shared.swift */; };
+		F0B4935CB8BF34BFAF9E2D90 /* FreePhoneWisprFlowKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A388F12F1931BC074DC4D4FE /* FreePhoneWisprFlowKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FDBB449AFA9E403AAAAF73E5 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = 7A74C30A5728AB1E1F51FB8C /* FluidAudio */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		577BD5098C4FE3E813E5A04A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C2781F8AB2AC0E464617362A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A772868FDC1D3F33BF5EC4E7;
+			remoteInfo = FreePhoneWisprFlowKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B97DF8011AB86CA0710D6B32 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F0B4935CB8BF34BFAF9E2D90 /* FreePhoneWisprFlowKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		2408D679CE495F53D7142DF2 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		28442CE9699AC2BC137B0C89 /* KeysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeysView.swift; sourceTree = "<group>"; };
+		2E624AF3CCBA2E4F3BD1C2AE /* WebMicCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebMicCapture.swift; sourceTree = "<group>"; };
+		2F0842ACFD88DA677010CDB8 /* FreePhoneWisprFlow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FreePhoneWisprFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3ABBAD78EA491567655212E1 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		3EF5237915ACFF4B237D6308 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		411D3E194CEF0D3AC5822898 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		473964437474F8561A6B06C7 /* Transcriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcriber.swift; sourceTree = "<group>"; };
+		65BA84BA58F9ADB20A32221A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		667C9327CB18203304EA7670 /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+		7B771FECB9D4AB272429BAAA /* DictationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationEngine.swift; sourceTree = "<group>"; };
+		80AED048211384E179754C76 /* ListeningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningView.swift; sourceTree = "<group>"; };
+		94364F64B11DFD120F9F4904 /* Icon@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon@3x.png"; sourceTree = "<group>"; };
+		A388F12F1931BC074DC4D4FE /* FreePhoneWisprFlowKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FreePhoneWisprFlowKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACFB0E8DA748FEE40B32CD17 /* FreePhoneWisprFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreePhoneWisprFlowApp.swift; sourceTree = "<group>"; };
+		B841498CF9AAA0A9C319C519 /* TextCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextCleanup.swift; sourceTree = "<group>"; };
+		D321C8591803B68AA85547EE /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
+		E40649C26651F1E24D196A22 /* Icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon@2x.png"; sourceTree = "<group>"; };
+		F94DBA54CDD8508C66AE3459 /* Keyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Keyboard.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B5BF83F6F62D15A98DF3B049 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4235ABD3033B33DBD9725226 /* FluidAudio in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E597755CB621F28B21A58C6D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDBB449AFA9E403AAAAF73E5 /* FluidAudio in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10CBCE087257A776CEE5F326 /* Icons */ = {
+			isa = PBXGroup;
+			children = (
+				E40649C26651F1E24D196A22 /* Icon@2x.png */,
+				94364F64B11DFD120F9F4904 /* Icon@3x.png */,
+			);
+			path = Icons;
+			sourceTree = "<group>";
+		};
+		5657C1AB2F78D31083A20C26 /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				7B771FECB9D4AB272429BAAA /* DictationEngine.swift */,
+				65BA84BA58F9ADB20A32221A /* Info.plist */,
+				F94DBA54CDD8508C66AE3459 /* Keyboard.entitlements */,
+				3ABBAD78EA491567655212E1 /* KeyboardViewController.swift */,
+				28442CE9699AC2BC137B0C89 /* KeysView.swift */,
+				80AED048211384E179754C76 /* ListeningView.swift */,
+				2E624AF3CCBA2E4F3BD1C2AE /* WebMicCapture.swift */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		5FC489B887DA345D9FF389E7 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				667C9327CB18203304EA7670 /* Audio.swift */,
+				D321C8591803B68AA85547EE /* Shared.swift */,
+				B841498CF9AAA0A9C319C519 /* TextCleanup.swift */,
+				473964437474F8561A6B06C7 /* Transcriber.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6C5445B3211E6089164495D7 /* FreePhoneWisprFlow */ = {
+			isa = PBXGroup;
+			children = (
+				411D3E194CEF0D3AC5822898 /* Config.xcconfig */,
+			);
+			name = FreePhoneWisprFlow;
+			path = .;
+			sourceTree = "<group>";
+		};
+		7C755F29122B918011A80918 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2408D679CE495F53D7142DF2 /* App.entitlements */,
+				ACFB0E8DA748FEE40B32CD17 /* FreePhoneWisprFlowApp.swift */,
+				3EF5237915ACFF4B237D6308 /* Info.plist */,
+				10CBCE087257A776CEE5F326 /* Icons */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D176B6F92F9246525CDC9BF1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2F0842ACFD88DA677010CDB8 /* FreePhoneWisprFlow.app */,
+				A388F12F1931BC074DC4D4FE /* FreePhoneWisprFlowKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		ECA0349D23C3B39F965685C8 = {
+			isa = PBXGroup;
+			children = (
+				7C755F29122B918011A80918 /* App */,
+				6C5445B3211E6089164495D7 /* FreePhoneWisprFlow */,
+				5657C1AB2F78D31083A20C26 /* Keyboard */,
+				5FC489B887DA345D9FF389E7 /* Shared */,
+				D176B6F92F9246525CDC9BF1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34B493515752C239D6A84B17 /* FreePhoneWisprFlow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9C1F14D091CF6CC5196B592E /* Build configuration list for PBXNativeTarget "FreePhoneWisprFlow" */;
+			buildPhases = (
+				891D3C414CEE494B239D846C /* Sources */,
+				1CAF7065CF64330B14D47EAE /* Resources */,
+				E597755CB621F28B21A58C6D /* Frameworks */,
+				B97DF8011AB86CA0710D6B32 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B57FA7BB11B00FEC8B103829 /* PBXTargetDependency */,
+			);
+			name = FreePhoneWisprFlow;
+			packageProductDependencies = (
+				7A74C30A5728AB1E1F51FB8C /* FluidAudio */,
+			);
+			productName = FreePhoneWisprFlow;
+			productReference = 2F0842ACFD88DA677010CDB8 /* FreePhoneWisprFlow.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A772868FDC1D3F33BF5EC4E7 /* FreePhoneWisprFlowKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DAECB3501468CF9569AD49B9 /* Build configuration list for PBXNativeTarget "FreePhoneWisprFlowKeyboard" */;
+			buildPhases = (
+				ABE2876A450C02DAD0A1F5F7 /* Sources */,
+				B5BF83F6F62D15A98DF3B049 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FreePhoneWisprFlowKeyboard;
+			packageProductDependencies = (
+				3ECF10D4047C1C2DD9E0785F /* FluidAudio */,
+			);
+			productName = FreePhoneWisprFlowKeyboard;
+			productReference = A388F12F1931BC074DC4D4FE /* FreePhoneWisprFlowKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C2781F8AB2AC0E464617362A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					34B493515752C239D6A84B17 = {
+						ProvisioningStyle = Automatic;
+					};
+					A772868FDC1D3F33BF5EC4E7 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 31516DE514B16D3CF5E3B969 /* Build configuration list for PBXProject "FreePhoneWisprFlow" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = ECA0349D23C3B39F965685C8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				08D0DF68AEA7A66D321021F2 /* XCRemoteSwiftPackageReference "FluidAudio" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D176B6F92F9246525CDC9BF1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34B493515752C239D6A84B17 /* FreePhoneWisprFlow */,
+				A772868FDC1D3F33BF5EC4E7 /* FreePhoneWisprFlowKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1CAF7065CF64330B14D47EAE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				943CD267C8CECC82416803DF /* Icon@2x.png in Resources */,
+				129CA74D8F7069C5F4EB9EE1 /* Icon@3x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		891D3C414CEE494B239D846C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01B7E54585F01E996C06823B /* Audio.swift in Sources */,
+				5916FC29F6DECA500B4CE1C1 /* FreePhoneWisprFlowApp.swift in Sources */,
+				7898152A24854F4F5A9D30C6 /* Shared.swift in Sources */,
+				51B9A37355F4EBC2CA5B6C9B /* TextCleanup.swift in Sources */,
+				594076CE30D805C7601ED145 /* Transcriber.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABE2876A450C02DAD0A1F5F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1EDB47586D5CC375056EF343 /* Audio.swift in Sources */,
+				8E8DADFD54AB67238D0BBF5A /* DictationEngine.swift in Sources */,
+				74BC00E4CFF4902083611F2E /* KeyboardViewController.swift in Sources */,
+				148CA29220E9EBA7B1BA7F5F /* KeysView.swift in Sources */,
+				860D0D7C601A25A1AF96CF9B /* ListeningView.swift in Sources */,
+				964A3EDEC04B08A5D8C7CF98 /* Shared.swift in Sources */,
+				3B350E9D9F41354FC708A14C /* TextCleanup.swift in Sources */,
+				44FE1DC5E5F50A9E649B7DBE /* Transcriber.swift in Sources */,
+				31FBE9B866839F3FA873FD53 /* WebMicCapture.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B57FA7BB11B00FEC8B103829 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A772868FDC1D3F33BF5EC4E7 /* FreePhoneWisprFlowKeyboard */;
+			targetProxy = 577BD5098C4FE3E813E5A04A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0BA24259F6B3B3D57D9F7FB5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).keyboard";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		58913C1A8057C758B20CE59E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 411D3E194CEF0D3AC5822898 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		65FFD7DC7E0A2D5403447A2F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 411D3E194CEF0D3AC5822898 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		87BDA1AB590F8934909A32BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).keyboard";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B4523E0332642746A9A010D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E8F69E8575A087EF626B7ABD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		31516DE514B16D3CF5E3B969 /* Build configuration list for PBXProject "FreePhoneWisprFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65FFD7DC7E0A2D5403447A2F /* Debug */,
+				58913C1A8057C758B20CE59E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9C1F14D091CF6CC5196B592E /* Build configuration list for PBXNativeTarget "FreePhoneWisprFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B4523E0332642746A9A010D5 /* Debug */,
+				E8F69E8575A087EF626B7ABD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DAECB3501468CF9569AD49B9 /* Build configuration list for PBXNativeTarget "FreePhoneWisprFlowKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87BDA1AB590F8934909A32BC /* Debug */,
+				0BA24259F6B3B3D57D9F7FB5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		08D0DF68AEA7A66D321021F2 /* XCRemoteSwiftPackageReference "FluidAudio" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/FluidInference/FluidAudio";
+			requirement = {
+				kind = exactVersion;
+				version = 0.18.8;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3ECF10D4047C1C2DD9E0785F /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 08D0DF68AEA7A66D321021F2 /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+		7A74C30A5728AB1E1F51FB8C /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 08D0DF68AEA7A66D321021F2 /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C2781F8AB2AC0E464617362A /* Project object */;
+}

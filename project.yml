@@ -1,0 +1,86 @@
+# XcodeGen spec. FreePhoneWisprFlow.xcodeproj is already generated; you only need this file
+# if you add targets or change build settings (then run `xcodegen generate`).
+name: FreePhoneWisprFlow
+options:
+  deploymentTarget:
+    iOS: "18.0"
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  FluidAudio:
+    url: https://github.com/FluidInference/FluidAudio
+    exactVersion: 0.18.8
+targets:
+  FreePhoneWisprFlow:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies:
+      - package: FluidAudio
+      - target: FreePhoneWisprFlowKeyboard
+        embed: true
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP_ID)]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: FreePhoneWisprFlow
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroupID: $(APP_GROUP_ID)
+        UILaunchScreen: {}
+        # Plain files, not an asset catalog: those need Xcode's iOS platform download.
+        CFBundleIcons:
+          CFBundlePrimaryIcon:
+            CFBundleIconFiles: [Icon]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSMicrophoneUsageDescription: FreePhoneWisprFlow listens only while you dictate. Your voice is turned into text on this iPhone.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX)
+  FreePhoneWisprFlowKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard, Shared]
+    dependencies:
+      - package: FluidAudio
+    entitlements:
+      path: Keyboard/Keyboard.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP_ID)]
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: FreePhoneWisprFlow
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroupID: $(APP_GROUP_ID)
+        NSMicrophoneUsageDescription: FreePhoneWisprFlow listens only while you dictate. Your voice is turned into text on this iPhone.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: true
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).keyboard
+schemes:
+  FreePhoneWisprFlow:
+    build:
+      targets:
+        FreePhoneWisprFlow: all
+    run:
+      config: Release

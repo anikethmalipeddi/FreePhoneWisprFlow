@@ -36,7 +36,7 @@ enum WordGuesser {
             shouting ? text.uppercased() : capitalized ? text.prefix(1).uppercased() + text.dropFirst() : text
         }
 
-        let known = learned.contains(lower) || slang.contains(lower) || source.isWord(lower) || (capitalized && source.isWord(word))
+        let known = learned.contains(lower) || KnownWords.slang.contains(lower) || source.isWord(lower) || (capitalized && source.isWord(word))
         let completions = source.completions(of: lower).filter { $0.lowercased() != lower }
         let guesses = source.guesses(for: lower).filter { $0 != lower }
         var correction: String?
@@ -44,31 +44,31 @@ enum WordGuesser {
         if learned.contains(lower) || mixedCase {
             // Leave it alone.
         } else if let full = shortcuts[lower], full.lowercased() != lower || !source.isWord(lower) {
-            correction = full
-        } else if slang.contains(lower) {
+            // A name you know gets its capital. Never take a capital away.
+            correction = full.lowercased() == lower && (capitalized || shouting) ? nil : full
+        } else if KnownWords.slang.contains(lower) || KnownWords.names.contains(lower) {
             // Fine as it is.
         } else if let fixed = alwaysFixed[lower] {
             correction = matchCase(fixed)
-        } else if !known, word.count > 1 {
-            var best: (text: String, cost: Double, score: Double)?
-            for (rank, text) in guesses.prefix(8).enumerated() {
-                let cost = cost(of: lower, becoming: text.lowercased())
-                let score = cost + Double(rank) * 0.15
-                if score < best?.score ?? .infinity { best = (text, cost, score) }
-            }
+        } else if capitalized, !startsSentence {
             // A capital you typed yourself is probably a name.
-            let limit = capitalized && !startsSentence ? 0.4 : word.count <= 3 ? 0.6 : word.count <= 5 ? 1.1 : 1.8
-            if word.count >= 4, let whole = completions.first, (best?.cost ?? 9) > 0.55, !capitalized || startsSentence {
-                correction = matchCase(whole)
-            } else if let best, best.cost <= limit {
-                correction = matchCase(best.text)
-            }
+        } else if let fixed = KnownWords.misspellings[lower] {
+            correction = matchCase(fixed)
+        } else if !known {
+            // Not a word it knows. That's usually a name or slang, so only fix
+            // it when a finger clearly slipped.
+            correction = guesses.prefix(4).first { isSafe($0, for: lower) }.map(matchCase)
         }
         if correction == word { correction = nil }
 
         // Apple's order: what you typed, then the best guess, then another.
         var others: [String] = []
-        for text in (completions + guesses).map(matchCase) {
+        let yours = lower.count < 3 ? [] : shortcuts.filter { $0.key.hasPrefix(lower) && $0.key != lower && $0.value.lowercased() == $0.key }.values.sorted()
+            + learned.filter { $0.hasPrefix(lower) && $0 != lower && shortcuts[$0] == nil }.sorted().map(matchCase)
+        // An unknown word's likeliest fix first, so it's one tap away.
+        let close = known || lower.count < 4 ? [] : guesses.prefix(3).filter { cost(of: lower, becoming: $0.lowercased()) <= 0.8 }.prefix(1)
+        let rest = close + completions + guesses
+        for text in yours.prefix(1) + rest.map(matchCase) {
             if text != word, text != correction, !others.contains(text) { others.append(text) }
         }
         var suggestions = [Suggestion(text: typed, kind: .literal)]
@@ -77,17 +77,9 @@ enum WordGuesser {
         return WordGuess(suggestions: Array(suggestions.prefix(3)), correction: correction)
     }
 
-    /// Everyday words the phone's dictionary doesn't know.
-    private static let slang: Set<String> = [
-        "sus", "rizz", "delulu", "yeet", "simp", "fomo", "yolo", "ngl", "tbh", "imo", "imho", "irl", "iykyk", "istg", "ong",
-        "fr", "rn", "wyd", "hbu", "wbu", "ily", "ilysm", "nvm", "ofc", "tysm", "ty", "np", "gg", "afk", "dm", "dms", "pls", "plz",
-        "thx", "tho", "cuz", "bc", "wya", "omw", "ttyl", "smh", "goated", "bestie", "finna", "tryna", "lemme", "gimme", "imma",
-    ]
-
     /// Fixed even though some of these are words ("wont", "cant").
     private static let alwaysFixed: [String: String] = {
-        var fixes = ["i": "I", "im": "I'm", "ive": "I've", "wont": "won't", "cant": "can't", "alot": "a lot",
-                     "gof": "of", "pleae": "please", "restaraunt": "restaurant", "restaurnat": "restaurant"]
+        var fixes = ["i": "I", "im": "I'm", "ive": "I've", "wont": "won't", "cant": "can't"]
         for word in ["i'm", "i've", "i'll", "i'd"] { fixes[word] = "I" + word.dropFirst() }
         for word in ["don't", "didn't", "doesn't", "isn't", "aren't", "wasn't", "weren't", "hasn't", "haven't",
                      "hadn't", "couldn't", "shouldn't", "wouldn't", "that's", "what's", "you're", "they're",
@@ -98,6 +90,25 @@ enum WordGuesser {
     }()
 
     // MARK: - How likely a slip is
+
+    private static func isSafe(_ guess: String, for typed: String) -> Bool {
+        let meant = guess.lowercased()
+        // Never turn one name into another.
+        if guess != meant, typed != meant, !KnownWords.datesWithCapitals.contains(meant) { return false }
+        // "okayy" and "pleaseee" are on purpose.
+        if typed.hasPrefix(meant), let last = meant.last, typed.dropFirst(meant.count).allSatisfy({ $0 == last }) { return typed == meant }
+        return isSlip(typed: typed, meant: meant)
+    }
+
+    /// Longer words can be further off, because fewer other words are close.
+    /// Names are mostly short, so short words need to match closely.
+    static func isSlip(typed: String, meant: String) -> Bool {
+        guard !meant.contains(" "), !meant.contains("-") else { return false }
+        if typed == meant { return true }  // only a capital was missing
+        guard typed.first == meant.first else { return false }
+        let limit = typed.count < 5 ? 0.1 : typed.count < 7 ? 0.5 : typed.count < 9 ? 0.8 : 1.3
+        return cost(of: typed, becoming: meant) <= limit
+    }
 
     /// Edit distance where the mistakes thumbs make cost less: hitting the key
     /// next door, swapping two letters, or missing an apostrophe.

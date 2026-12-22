@@ -64,7 +64,7 @@ struct FakeSpelling: SpellingSource {
         "teh": ["the", "ten", "tea"], "becuase": ["because"], "helli": ["hello", "he'll", "celli"], "yoi": ["you", "moi", "yogi"],
         "rhe": ["the", "she", "he"], "thst": ["that", "test", "thot"], "wprk": ["work", "wrk"], "gping": ["going", "ping", "gaping"],
         "tomor": ["tumor", "Toro", "motor"], "monday": ["Monday"], "hel": ["hey", "her", "hello"], "jsut": ["just", "jut"],
-        "adn": ["and", "add"], "wexley": ["annexed"], "ill": ["I'll", "all"], "iphone": ["iPhone", "phone"],
+        "adn": ["and", "add"], "wexley": ["annexed"], "shaan": ["Shawn"], "marrin": ["Marvin"], "okayy": ["okay"], "ill": ["I'll", "all"], "iphone": ["iPhone", "phone"],
     ]
     static let longer = ["tomor": ["tomorrow", "tomorrow's"], "hel": ["hello", "help", "helps"], "hey": ["heyday"], "wha": ["what", "whatever"]]
     func isWord(_ word: String) -> Bool { Self.words.contains(word) }
@@ -75,14 +75,18 @@ func fix(_ word: String, start: Bool = false, learned: Set<String> = [], shortcu
     WordGuesser.guess(for: word, startsSentence: start, source: FakeSpelling(), learned: learned, shortcuts: shortcuts).correction
 }
 for (typed, meant) in [("teh", "the"), ("becuase", "because"), ("helli", "hello"), ("yoi", "you"), ("rhe", "the"), ("thst", "that"),
-                       ("wprk", "work"), ("gping", "going"), ("tomor", "tomorrow"), ("monday", "Monday"), ("jsut", "just"), ("adn", "and"),
+                       ("wprk", "work"), ("gping", "going"), ("monday", "Monday"), ("jsut", "just"), ("adn", "and"),
                        ("dont", "don't"), ("im", "I'm"), ("i", "I"), ("cant", "can't"), ("TEH", "THE"), ("iphone", "iPhone")] {
     expect(fix(typed), meant, "\(typed) becomes \(meant)")
 }
 expect(fix("Teh", start: true), "The", "keeps the capital")
-for word in ["lol", "gonna", "ill", "id", "were", "hello", "hel", "xqzt", "wexley"] { expect(fix(word), nil, "\(word) is left alone") }
+for word in ["lol", "gonna", "ill", "id", "were", "hello", "hel", "xqzt", "wexley", "shaan", "okayy", "tomor", "sus", "tmrw"] { expect(fix(word), nil, "\(word) is left alone") }
 expect(fix("Wexley"), nil, "a name is left alone")
+expect(fix("marrin"), nil, "one name is never turned into another")
+expect(fix("Teh"), nil, "a capital in the middle of a sentence is a name")
 expect(fix("teh", learned: ["teh"]), nil, "a learned word is left alone")
+expect(fix("rohan", shortcuts: ["rohan": "Rohan"]), "Rohan", "a contact's name gets its capital")
+expect(fix("Fasho", start: true, shortcuts: ["fasho": "fasho"]), nil, "your word keeps its capital")
 expect(fix("omw", shortcuts: ["omw": "On my way!"]), "On my way!", "text replacement")
 expect(WordGuesser.guess(for: "Hel", startsSentence: true, source: FakeSpelling()).suggestions.map(\.text), ["Hel", "Hello", "Help"], "suggestions while typing")
 
@@ -116,6 +120,17 @@ expect(typed("so tomor") { $0.choose(Suggestion(text: "tomorrow", kind: .word));
 expect(typed("so ") { $0.choose(Suggestion(text: "good", kind: .word)) }, "so good ", "next-word suggestion")
 expect(typed("so teh <") { expect($0.undoableCorrection?.typed, "teh", "remembers your spelling"); $0.choose(Suggestion(text: "teh", kind: .literal)) },
        "so teh ", "Delete brings your spelling back")
+/// Types with a correction that always turns "rohan" into "roman".
+func retyped(_ keys: String) -> String {
+    let field = FakeField(), typist = Typist(target: field)
+    var learned: Set<String> = []
+    typist.correction = { word, _ in word == "rohan" && !learned.contains(word) ? "roman" : nil }
+    typist.onReject = { learned.insert($0) }
+    for key in keys { key == "<" ? typist.delete() : typist.type(String(key)) }
+    return field.textBefore
+}
+expect(retyped("rohan <<<<<<rohan rohan "), "rohan rohan ", "typing it again keeps it")
+expect(retyped("rohan rohan "), "roman roman ", "not deleted, still corrected")
 expect(typed("so good day") { $0.deleteWord(); $0.deleteWord() }, "so ", "delete by word")
 
 var next = NextWords()
@@ -123,8 +138,8 @@ expect(next.guesses(after: "thank").first, "you", "common next word")
 expect(next.guesses(after: nil).count, 3, "sentence starters")
 for _ in 0..<2 { next.learn("Sam", after: "thank", isWord: true) }
 expect(next.guesses(after: "Thank").first, "Sam", "learns your pairs")
-for _ in 0..<3 { next.learn("yeet", after: "to", isWord: false) }
-expect(next.learned.contains("yeet"), true, "learns a new word after three times")
+for _ in 0..<2 { next.learn("yeet", after: "to", isWord: false) }
+expect(next.learned.contains("yeet"), true, "learns a new word after two times")
 let saved = FileManager.default.temporaryDirectory.appendingPathComponent("next-words-test.json")
 next.save(to: saved)
 expect(NextWords.load(from: saved), next, "saves and loads")

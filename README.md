@@ -56,7 +56,7 @@ It's English only, up to 5 minutes at a time.
 
 I copied Apple's keyboard as closely as I could: the layout, key popups, accents when you hold a letter, holding space to move the cursor, double-space for a period, caps lock, and the emoji page.
 
-Apple doesn't let other keyboards use its autocorrect or see your keyboard settings, so this has its own. The guesses won't always match Apple's. If it changes a word you wanted, press delete and tap your spelling. Your text replacements work too.
+Apple doesn't let other keyboards use its autocorrect or see your keyboard settings, so this has its own. The guesses won't always match Apple's. It leaves words it doesn't know alone unless it's clearly a typo. If it changes a word you wanted, press delete and tap your spelling, and it won't touch that word again. You can add friends' names and slang under Names and slang in the app. Contacts and text replacements work too.
 
 The same switches Apple has are in the app under Keyboard settings.
 

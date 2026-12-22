@@ -42,7 +42,11 @@ final class KeyboardViewController: UIInputViewController {
             return speller.guessNow(word, startsSentence: startsSentence, learned: nextWords.learned)?.correction
         }
         typist.onWord = { [weak self] word, previous, _ in self?.learn(word, after: previous) }
-        typist.onReject = { [weak self] word in self?.nextWords.learned.insert(word.lowercased()) }
+        typist.onReject = { [weak self] word in
+            guard let self else { return }
+            nextWords.learned.insert(word.lowercased())
+            nextWords.save(to: learnedWordsFile)
+        }
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -99,6 +103,7 @@ final class KeyboardViewController: UIInputViewController {
     private func loadSettings() {
         for setting in Settings.Switch.allCases { switches[setting] = setting.isOn }
         nextWords = NextWords.load(from: learnedWordsFile)
+        speller.use(yourWords: Settings.yourWords, replacements: Settings.replacements)
         keys.allowsCapsLock = isOn(.capsLock)
         keys.showsPopups = isOn(.characterPreview)
     }

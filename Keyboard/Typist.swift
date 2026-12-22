@@ -29,6 +29,9 @@ final class Typist {
 
     /// The last autocorrection, while Delete can still bring your spelling back.
     private(set) var undoableCorrection: (typed: String, corrected: String)?
+    /// The last word it changed. Typing that word again means you wanted it.
+    private var lastCorrection: (typed: String, corrected: String)?
+    private var deletedCorrection = false
     private var addedSpace = false
     private var lastSpace = Date.distantPast
 
@@ -110,13 +113,21 @@ final class Typist {
         // The first Delete after a correction only takes the space, and offers
         // your own spelling back.
         if let fix = undoableCorrection, !target.textBefore.hasSuffix(fix.corrected + " ") { undoableCorrection = nil }
+        noteDeletion()
         target.deleteBackward()
+    }
+
+    private func noteDeletion() {
+        guard let last = lastCorrection else { return }
+        let before = target.textBefore
+        if before.hasSuffix(last.corrected) || before.hasSuffix(last.corrected + " ") { deletedCorrection = true }
     }
 
     /// Holding Delete long enough goes word by word.
     func deleteWord() {
         undoableCorrection = nil
         addedSpace = false
+        noteDeletion()
         let before = target.textBefore
         guard !before.isEmpty else { return target.deleteBackward() }
         let spaces = before.reversed().prefix(while: \.isWhitespace).count
@@ -154,10 +165,18 @@ final class Typist {
             onWord(word, previous, false)
             return
         }
+        if let last = lastCorrection, last.typed.lowercased() == word.lowercased(), deletedCorrection {
+            lastCorrection = nil
+            onReject(word)
+            onWord(word, previous, false)
+            return
+        }
         let fitted = options.smartPunctuation ? curled(fix) : fix
         for _ in word { target.deleteBackward() }
         target.insert(fitted)
         undoableCorrection = (word, fitted)
+        lastCorrection = undoableCorrection
+        deletedCorrection = false
         onWord(fix, previous, true)
     }
 

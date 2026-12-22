@@ -28,13 +28,25 @@ final class Speller: @unchecked Sendable {
     private let lock = NSLock()
     private var newest = 0
     private var answered: (question: Question, guess: WordGuess)?
-    private var shortcuts: [String: String] = [:]
+    private var lexicon: [String: String] = [:]
+    private var yourWords: [String: String] = [:]
 
     /// Text replacements from Settings, and names from your contacts.
     func use(_ lexicon: UILexicon) {
         var found: [String: String] = [:]
         for entry in lexicon.entries where !entry.userInput.isEmpty { found[entry.userInput.lowercased()] = entry.documentText }
-        lock.withLock { shortcuts = found }
+        lock.withLock { (self.lexicon, answered) = (found, nil) }
+    }
+
+    /// Your own list from the app, and the right spellings of words dictation gets wrong.
+    func use(yourWords list: String, replacements: String) {
+        let fixes = replacements.split(whereSeparator: \.isNewline).compactMap { $0.split(separator: "=").dropFirst().first }
+        var found: [String: String] = [:]
+        for word in list.split(whereSeparator: { $0.isNewline || $0 == "," }) + fixes {
+            let word = word.trimmingCharacters(in: .whitespaces)
+            if !word.isEmpty, !word.contains(" ") { found[word.lowercased()] = word }
+        }
+        lock.withLock { (yourWords, answered) = (found, nil) }
     }
 
     func warmUp() {
@@ -77,7 +89,7 @@ final class Speller: @unchecked Sendable {
     }
 
     private func answer(_ question: Question) -> WordGuess {
-        let shortcuts = lock.withLock { self.shortcuts }
+        let shortcuts = lock.withLock { lexicon.merging(yourWords) { $1 } }
         let last = lock.withLock { answered }
         if let last, last.question == question { return last.guess }
         let guess = WordGuesser.guess(for: question.word, startsSentence: question.startsSentence, source: spelling,

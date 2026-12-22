@@ -39,12 +39,19 @@ enum SpeechModel {
 
 enum Settings {
     private static let replacementsKey = "replacements"
+    private static let yourWordsKey = "yourWords"
     private static let keyboardSeenKey = "keyboardSeen"
 
     /// One rule per line: `what it hears = what to type`.
     static var replacements: String {
         get { AppGroup.defaults?.string(forKey: replacementsKey) ?? "" }
         set { AppGroup.defaults?.set(newValue, forKey: replacementsKey) }
+    }
+
+    /// Names and slang to never correct, one per line.
+    static var yourWords: String {
+        get { AppGroup.defaults?.string(forKey: yourWordsKey) ?? "" }
+        set { AppGroup.defaults?.set(newValue, forKey: yourWordsKey) }
     }
 
     /// The keyboard can only write here with Full Access on, so this being

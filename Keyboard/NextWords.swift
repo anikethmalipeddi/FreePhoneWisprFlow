@@ -29,11 +29,11 @@ struct NextWords: Codable, Equatable {
         pairs[key, default: [:]][word, default: 0] += 1
         if pairs[key]!.count > 40 { pairs[key] = pairs[key]!.filter { $0.value > 1 } }
         if pairs.count > 4000 { pairs = pairs.filter { $0.value.values.contains { $0 > 1 } } }
-        // Typed the same unknown word three times? It's a word.
+        // Typed the same unknown word twice? It's a word.
         if !isWord {
             let lower = Self.key(word)
             seen[lower, default: 0] += 1
-            if seen[lower]! >= 3 { learned.insert(lower); seen[lower] = nil }
+            if seen[lower]! >= 2 { learned.insert(lower); seen[lower] = nil }
             if seen.count > 500 { seen = seen.filter { $0.value > 1 } }
         }
     }

@@ -106,7 +106,14 @@ struct SetupView: View {
 
                 Section {
                     NavigationLink("Keyboard settings") { KeyboardSettingsView() }
-                    NavigationLink("Words it gets wrong") { ReplacementsView() }
+                    NavigationLink("Names and slang") {
+                        WordListView(title: "Names and slang", note: "One per line. Autocorrect leaves these alone and suggests them as you type.",
+                                     example: "Rohan\nfasho", text: Settings.yourWords) { Settings.yourWords = $0 }
+                    }
+                    NavigationLink("Words it gets wrong") {
+                        WordListView(title: "Words it gets wrong", note: "For dictation. One per line: what it hears = what you want typed.",
+                                     example: "cooper netties = Kubernetes", text: Settings.replacements) { Settings.replacements = $0 }
+                    }
                 }
             }
             .navigationTitle("FreePhoneWisprFlow")
@@ -201,12 +208,14 @@ struct KeyboardSettingsView: View {
     }
 }
 
-struct ReplacementsView: View {
-    @State private var text = Settings.replacements
+struct WordListView: View {
+    let title: String, note: String, example: String
+    @State var text: String
+    let save: (String) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("One per line: what it hears = what you want typed.")
+            Text(note)
                 .font(.subheadline).foregroundStyle(.secondary)
             TextEditor(text: $text)
                 .font(.body.monospaced())
@@ -214,7 +223,7 @@ struct ReplacementsView: View {
                 .textInputAutocapitalization(.never)
                 .overlay(alignment: .topLeading) {
                     if text.isEmpty {
-                        Text("cooper netties = Kubernetes")
+                        Text(example)
                             .font(.body.monospaced()).foregroundStyle(.tertiary)
                             .padding(.horizontal, 5).padding(.vertical, 8)
                             .allowsHitTesting(false)
@@ -222,8 +231,8 @@ struct ReplacementsView: View {
                 }
         }
         .padding()
-        .navigationTitle("Words it gets wrong")
+        .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: text) { Settings.replacements = text }
+        .onChange(of: text) { save(text) }
     }
 }

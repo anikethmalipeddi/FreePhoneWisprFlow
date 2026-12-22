@@ -32,6 +32,7 @@
 		9C189D657286C3F073BD450B /* SuggestionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4440D9340EA89EA6A89597 /* SuggestionBar.swift */; };
 		B7C514FBEBAC67ED1B245AD9 /* EmojiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 088582F1D28DEBD13D80D2B5 /* EmojiView.swift */; };
 		BAAF57DA66477165852864C5 /* KeyPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72BFF4BC267445D0BC70CA2 /* KeyPopup.swift */; };
+		BFDAB913BD53F8D45526E8DD /* KnownWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A4FE962293E917D0661D8B /* KnownWords.swift */; };
 		C4F6B0433F468B03A6746B34 /* Speller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F70D9CEA0C6FA99A2CF13A /* Speller.swift */; };
 		F0B4935CB8BF34BFAF9E2D90 /* FreePhoneWisprFlowKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A388F12F1931BC074DC4D4FE /* FreePhoneWisprFlowKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FDBB449AFA9E403AAAAF73E5 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = 7A74C30A5728AB1E1F51FB8C /* FluidAudio */; };
@@ -78,6 +79,7 @@
 		667C9327CB18203304EA7670 /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
 		7B771FECB9D4AB272429BAAA /* DictationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationEngine.swift; sourceTree = "<group>"; };
 		80AED048211384E179754C76 /* ListeningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeningView.swift; sourceTree = "<group>"; };
+		89A4FE962293E917D0661D8B /* KnownWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnownWords.swift; sourceTree = "<group>"; };
 		94364F64B11DFD120F9F4904 /* Icon@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon@3x.png"; sourceTree = "<group>"; };
 		A388F12F1931BC074DC4D4FE /* FreePhoneWisprFlowKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FreePhoneWisprFlowKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		ACFB0E8DA748FEE40B32CD17 /* FreePhoneWisprFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreePhoneWisprFlowApp.swift; sourceTree = "<group>"; };
@@ -132,6 +134,7 @@
 				3ABBAD78EA491567655212E1 /* KeyboardViewController.swift */,
 				F72BFF4BC267445D0BC70CA2 /* KeyPopup.swift */,
 				28442CE9699AC2BC137B0C89 /* KeysView.swift */,
+				89A4FE962293E917D0661D8B /* KnownWords.swift */,
 				80AED048211384E179754C76 /* ListeningView.swift */,
 				B33DEE5C07C40F220348C3B7 /* NextWords.swift */,
 				D5E93349F82A50562CE00AB4 /* Palette.swift */,
@@ -315,6 +318,7 @@
 				BAAF57DA66477165852864C5 /* KeyPopup.swift in Sources */,
 				74BC00E4CFF4902083611F2E /* KeyboardViewController.swift in Sources */,
 				148CA29220E9EBA7B1BA7F5F /* KeysView.swift in Sources */,
+				BFDAB913BD53F8D45526E8DD /* KnownWords.swift in Sources */,
 				860D0D7C601A25A1AF96CF9B /* ListeningView.swift in Sources */,
 				241F0789190AC6F6836B6D7E /* NextWords.swift in Sources */,
 				7F2C5F2C5184EC924F06F8F2 /* Palette.swift in Sources */,

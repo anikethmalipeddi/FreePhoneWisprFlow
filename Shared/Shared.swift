@@ -53,4 +53,19 @@ enum Settings {
         get { AppGroup.defaults?.bool(forKey: keyboardSeenKey) ?? false }
         set { AppGroup.defaults?.set(newValue, forKey: keyboardSeenKey) }
     }
+
+    // MARK: Same switches as Settings › General › Keyboard, same defaults.
+
+    enum Switch: String, CaseIterable {
+        case autoCapitalization, autoCorrection, predictiveText, smartPunctuation, periodShortcut, capsLock
+        case characterPreview, haptics
+
+        var isOn: Bool {
+            get { AppGroup.defaults?.object(forKey: rawValue) as? Bool ?? (self != .haptics) }
+            nonmutating set { AppGroup.defaults?.set(newValue, forKey: rawValue) }
+        }
+    }
+
+    /// What the keyboard has learned about your words.
+    static var learnedWordsFile: URL? { AppGroup.container?.appendingPathComponent("learned-words.json") }
 }

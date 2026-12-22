@@ -53,5 +53,82 @@ for rate in [48_000.0, 44_100, 24_000, 16_000] {
 expect(Resampler(inputRate: 0) == nil, true, "0 Hz rejected")
 expect(Loudness.peak([Float](repeating: 0.0005, count: 16_000)) < Loudness.silence, true, "silence detected")
 expect(Loudness.peak([Float](repeating: 0, count: 30_000) + [Float](repeating: 0.02, count: 2_000)) > Loudness.silence, true, "short word detected")
+
+// MARK: - Autocorrect
+
+/// Answers copied from iOS's spelling checker.
+struct FakeSpelling: SpellingSource {
+    static let words: Set<String> = ["the", "that", "what", "hello", "hey", "you", "work", "going", "tomorrow", "because", "just",
+                                     "lol", "gonna", "ill", "id", "were", "well", "is", "it", "so", "a", "i", "and", "we", "on", "dinner", "wont", "cant"]
+    static let near = [
+        "teh": ["the", "ten", "tea"], "becuase": ["because"], "helli": ["hello", "he'll", "celli"], "yoi": ["you", "moi", "yogi"],
+        "rhe": ["the", "she", "he"], "thst": ["that", "test", "thot"], "wprk": ["work", "wrk"], "gping": ["going", "ping", "gaping"],
+        "tomor": ["tumor", "Toro", "motor"], "monday": ["Monday"], "hel": ["hey", "her", "hello"], "jsut": ["just", "jut"],
+        "adn": ["and", "add"], "wexley": ["annexed"], "ill": ["I'll", "all"], "iphone": ["iPhone", "phone"],
+    ]
+    static let longer = ["tomor": ["tomorrow", "tomorrow's"], "hel": ["hello", "help", "helps"], "hey": ["heyday"], "wha": ["what", "whatever"]]
+    func isWord(_ word: String) -> Bool { Self.words.contains(word) }
+    func guesses(for word: String) -> [String] { Self.near[word] ?? [] }
+    func completions(of word: String) -> [String] { Self.longer[word] ?? [] }
+}
+func fix(_ word: String, start: Bool = false, learned: Set<String> = [], shortcuts: [String: String] = [:]) -> String? {
+    WordGuesser.guess(for: word, startsSentence: start, source: FakeSpelling(), learned: learned, shortcuts: shortcuts).correction
+}
+for (typed, meant) in [("teh", "the"), ("becuase", "because"), ("helli", "hello"), ("yoi", "you"), ("rhe", "the"), ("thst", "that"),
+                       ("wprk", "work"), ("gping", "going"), ("tomor", "tomorrow"), ("monday", "Monday"), ("jsut", "just"), ("adn", "and"),
+                       ("dont", "don't"), ("im", "I'm"), ("i", "I"), ("cant", "can't"), ("TEH", "THE"), ("iphone", "iPhone")] {
+    expect(fix(typed), meant, "\(typed) becomes \(meant)")
+}
+expect(fix("Teh", start: true), "The", "keeps the capital")
+for word in ["lol", "gonna", "ill", "id", "were", "hello", "hel", "xqzt", "wexley"] { expect(fix(word), nil, "\(word) is left alone") }
+expect(fix("Wexley"), nil, "a name is left alone")
+expect(fix("teh", learned: ["teh"]), nil, "a learned word is left alone")
+expect(fix("omw", shortcuts: ["omw": "On my way!"]), "On my way!", "text replacement")
+expect(WordGuesser.guess(for: "Hel", startsSentence: true, source: FakeSpelling()).suggestions.map(\.text), ["Hel", "Hello", "Help"], "suggestions while typing")
+
+// MARK: - Typing
+
+final class FakeField: TextTarget {
+    var textBefore = "", textAfter = ""
+    func insert(_ text: String) { textBefore += text }
+    func deleteBackward() { _ = textBefore.popLast() }
+}
+/// Types each character. "<" is Delete.
+func typed(_ keys: String, options: TypingOptions = TypingOptions(), then: (Typist) -> Void = { _ in }) -> String {
+    let field = FakeField(), typist = Typist(target: field)
+    typist.options = options
+    typist.correction = { fix($0, start: $1) }
+    for key in keys { key == "<" ? typist.delete() : typist.type(String(key)) }
+    then(typist)
+    return field.textBefore
+}
+expect(typed("teh dinner "), "the dinner ", "corrects on space")
+expect(typed("is it teh?"), "is it the?", "corrects on punctuation")
+expect(typed("so  we"), "so. we", "double space makes a period")
+expect(typed("dont "), "don’t ", "curly apostrophe")
+expect(typed("\"so\" a--a"), "“so” a—a", "smart quotes and dash")
+expect(typed("teh@thst.com "), "teh@thst.com ", "email left alone")
+expect(typed("thst.teh "), "that.teh ", "after a dot left alone")
+var plain = TypingOptions(); plain.autocorrect = false; plain.periodShortcut = false; plain.smartPunctuation = false
+expect(typed("teh  \"a\"", options: plain), "teh  \"a\"", "everything switched off")
+expect(typed("so tomor") { $0.choose(Suggestion(text: "tomorrow", kind: .word)); $0.type(".") }, "so tomorrow.", "suggestion, then a period")
+expect(typed("so tomor") { $0.choose(Suggestion(text: "tomorrow", kind: .word)); $0.type(" "); $0.type("a") }, "so tomorrow a", "no double space after a suggestion")
+expect(typed("so ") { $0.choose(Suggestion(text: "good", kind: .word)) }, "so good ", "next-word suggestion")
+expect(typed("so teh <") { expect($0.undoableCorrection?.typed, "teh", "remembers your spelling"); $0.choose(Suggestion(text: "teh", kind: .literal)) },
+       "so teh ", "Delete brings your spelling back")
+expect(typed("so good day") { $0.deleteWord(); $0.deleteWord() }, "so ", "delete by word")
+
+var next = NextWords()
+expect(next.guesses(after: "thank").first, "you", "common next word")
+expect(next.guesses(after: nil).count, 3, "sentence starters")
+for _ in 0..<2 { next.learn("Sam", after: "thank", isWord: true) }
+expect(next.guesses(after: "Thank").first, "Sam", "learns your pairs")
+for _ in 0..<3 { next.learn("yeet", after: "to", isWord: false) }
+expect(next.learned.contains("yeet"), true, "learns a new word after three times")
+let saved = FileManager.default.temporaryDirectory.appendingPathComponent("next-words-test.json")
+next.save(to: saved)
+expect(NextWords.load(from: saved), next, "saves and loads")
+try? FileManager.default.removeItem(at: saved)
+
 print(failures == 0 ? "\nAll passed" : "\n\(failures) failed")
 exit(failures == 0 ? 0 : 1)

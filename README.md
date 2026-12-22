@@ -1,6 +1,8 @@
 # FreePhoneWisprFlow
 
-An iPhone keyboard with a mic button that works. Tap Talk, say what you want to say, tap Done, and it types it for you. It works in iMessage and most other apps.
+An iPhone keyboard with a mic button that works. Tap the blue mic, say what you want to say, tap Done, and it types it for you. It works in iMessage and most other apps.
+
+The rest of it looks and types like Apple's keyboard, with autocorrect, suggestions and emoji.
 
 I wanted something like Wispr Flow without paying for it, and Apple's dictation is bad. This one runs entirely on your phone, so there's no subscription, account or server.
 
@@ -46,14 +48,23 @@ If you do have a paid developer account, the same script works and lasts a year.
 - You can type half a message and speak the rest. It sorts out the spacing and capitals.
 - It drops "um" and "uh".
 - Pause, say "new line", and pause again to start a new line.
-- Slide your finger along the space bar to move the cursor.
 - If it keeps getting a name wrong, add it under "Words it gets wrong" in the app.
 
-It's English only, up to 5 minutes at a time. There's no autocorrect or emoji, so you'll probably want to keep Apple's keyboard around too.
+It's English only, up to 5 minutes at a time.
+
+## Typing
+
+I copied Apple's keyboard as closely as I could: the layout, key popups, accents when you hold a letter, holding space to move the cursor, double-space for a period, caps lock, and the emoji page.
+
+Apple doesn't let other keyboards use its autocorrect or see your keyboard settings, so this has its own. The guesses won't always match Apple's. If it changes a word you wanted, press delete and tap your spelling. Your text replacements work too.
+
+The same switches Apple has are in the app under Keyboard settings.
+
+It can't do swipe typing, stickers or the gray predictions that show up as you type.
 
 ## Privacy
 
-Your voice and your text stay on your phone. iOS needs Full Access turned on so the keyboard can read the speech model, which is stored in the app. The only thing the app downloads is that model.
+Your voice and your text stay on your phone. The keyboard remembers words you use a lot, only on your phone, and you can clear them in Keyboard settings. iOS needs Full Access turned on so the keyboard can read the speech model, which is stored in the app. The only thing the app downloads is that model.
 
 ## How it works
 

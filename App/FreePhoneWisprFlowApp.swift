@@ -96,7 +96,7 @@ struct SetupView: View {
                 }
 
                 Section {
-                    TextField("Tap here, switch to FreePhoneWisprFlow, tap Talk", text: $tryout, axis: .vertical)
+                    TextField("Tap here, switch keyboards, tap the mic", text: $tryout, axis: .vertical)
                         .lineLimit(3...8)
                 } header: {
                     Text("Try it")
@@ -105,6 +105,7 @@ struct SetupView: View {
                 }
 
                 Section {
+                    NavigationLink("Keyboard settings") { KeyboardSettingsView() }
                     NavigationLink("Words it gets wrong") { ReplacementsView() }
                 }
             }
@@ -153,6 +154,50 @@ struct SetupView: View {
             Spacer(minLength: 8)
             if !done { action().buttonStyle(.bordered).buttonBorderShape(.capsule) }
         }
+    }
+}
+
+struct KeyboardSettingsView: View {
+    @State private var isOn = Dictionary(uniqueKeysWithValues: Settings.Switch.allCases.map { ($0, $0.isOn) })
+    @State private var askingToReset = false
+
+    var body: some View {
+        List {
+            Section {
+                toggle("Auto-Capitalization", .autoCapitalization)
+                toggle("Auto-Correction", .autoCorrection)
+                toggle("Predictive Text", .predictiveText)
+                toggle("Smart Punctuation", .smartPunctuation)
+                toggle("Enable Caps Lock", .capsLock)
+                toggle("Character Preview", .characterPreview)
+                toggle("“.” Shortcut", .periodShortcut)
+            } footer: {
+                Text("Double tapping the space bar will insert a period followed by a space.")
+            }
+            Section {
+                toggle("Haptic", .haptics)
+            } header: {
+                Text("Keyboard Feedback")
+            } footer: {
+                Text("Key clicks follow Settings › Sounds & Haptics › Keyboard Feedback.")
+            }
+            Section {
+                Button("Reset Keyboard Dictionary", role: .destructive) { askingToReset = true }
+            } footer: {
+                Text("Forgets the words the keyboard learned from your typing. They're only stored on this iPhone.")
+            }
+        }
+        .navigationTitle("Keyboard settings")
+        .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog("Forget every word the keyboard has learned?", isPresented: $askingToReset, titleVisibility: .visible) {
+            Button("Reset Dictionary", role: .destructive) {
+                if let file = Settings.learnedWordsFile { try? FileManager.default.removeItem(at: file) }
+            }
+        }
+    }
+
+    private func toggle(_ title: String, _ setting: Settings.Switch) -> some View {
+        Toggle(title, isOn: Binding { isOn[setting] ?? true } set: { isOn[setting] = $0; setting.isOn = $0 })
     }
 }
 
